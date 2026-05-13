@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Anywhere — Support Request</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:      #0d3349;
+    --navy-deep: #081f2d;
+    --navy-mid:  #164260;
+    --blue:      #2e86c1;
+    --blue-lt:   #d6eaf8;
+    --white:     #ffffff;
+    --off:       #f4f7fa;
+    --border:    #dde5ed;
+    --text:      #1a2b3c;
+    --muted:     #7a8fa0;
+    --success:   #1e8449;
+    --success-lt:#eafaf1;
+    --error:     #c0392b;
+    --error-lt:  #fdedec;
+    --warn:      #b7770d;
+    --warn-lt:   #fef9e7;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--navy-deep);
+    background-image:
+      radial-gradient(ellipse at 15% 25%, rgba(46,134,193,0.14) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 75%, rgba(46,134,193,0.09) 0%, transparent 55%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 52px 20px 72px;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 30px 30px;
+    pointer-events: none;
+  }
+
+  /* ── Top bar ──────────────────────────────────────────────── */
+  .top-bar {
+    width: 100%;
+    max-width: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 1;
+    animation: fadeDown .55s ease both;
+  }
+
+  .wa-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .wa-mark {
+    width: 44px;
+    height: 44px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .wa-mark::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--blue);
+  }
+
+  .wa-mark-text {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.5px;
+    margin-left: 4px;
+  }
+
+  .wa-name {
+    font-family: var(--font-head);
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .wa-tagline {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    margin-top: 1px;
+  }
+
+  .secure-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+
+  .secure-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #2ecc71;
+    flex-shrink: 0;
+  }
+
+  /* ── Card ──────────────────────────────────────────────────── */
+  .card {
+    background: var(--white);
+    border-radius: 22px;
+    width: 100%;
+    max-width: 640px;
+    position: relative;
+    z-index: 1;
+    box-shadow:
+      0 4px 6px rgba(0,0,0,0.04),
+      0 12px 32px rgba(0,0,0,0.14),
+      0 40px 80px rgba(0,0,0,0.18);
+    overflow: hidden;
+    animation: fadeUp .5s ease .08s both;
+  }
+
+  /* ── Card header ───────────────────────────────────────────── */
+  .card-header {
+    background: var(--navy);
+    padding: 30px 40px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-header::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--blue);
+  }
+
+  .card-header::after {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(46,134,193,0.07);
+    pointer-events: none;
+  }
+
+  .header-inner { position: relative; z-index: 1; }
+
+  .header-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(46,134,193,0.18);
+    border: 1px solid rgba(46,134,193,0.28);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #7fc8f0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 11px;
+  }
+
+  .header-tag::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #7fc8f0;
+    flex-shrink: 0;
+  }
+
+  .header-title {
+    font-family: var(--font-head);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 8px;
+    letter-spacing: -0.3px;
+  }
+
+  .header-sub {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 440px;
+  }
+
+  /* SLA indicators in header */
+  .sla-chips {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+
+  .sla-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .sla-chip b { color: rgba(255,255,255,0.9); font-weight: 600; }
+
+  /* ── Form body ─────────────────────────────────────────────── */
+  .card-body { padding: 34px 40px 40px; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    margin-bottom: 18px;
+    margin-top: 30px;
+  }
+
+  .section-label:first-child { margin-top: 0; }
+
+  .section-label::before {
+    content: '';
+    width: 3px; height: 14px;
+    background: var(--blue);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Grid layouts */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+  /* Field */
+  .field { display: flex; flex-direction: column; gap: 5px; }
+
+  .field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.15px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .opt-tag {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+
+  .req { color: var(--blue); }
+
+  .field input,
+  .field select,
+  .field textarea {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--text);
+    background: var(--off);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    outline: none;
+    transition: border-color .18s, background .18s, box-shadow .18s;
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%237a8fa0' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 13px center;
+    padding-right: 34px;
+    cursor: pointer;
+  }
+
+  .field textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.65;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder { color: #b0bec8; }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--navy);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(13,51,73,.08);
+  }
+
+  .field input.err,
+  .field select.err,
+  .field textarea.err {
+    border-color: var(--error);
+    background: var(--error-lt);
+  }
+
+  .field-hint {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .field-err {
+    font-size: 11px;
+    color: var(--error);
+    font-weight: 500;
+    display: none;
+  }
+
+  /* Character counter */
+  .char-count {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    margin-top: -3px;
+  }
+
+  .char-count.near { color: var(--warn); }
+
+  /* ── Priority radio group ──────────────────────────────────── */
+  .pri-group {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 8px;
+  }
+
+  .pri-opt { position: relative; }
+
+  .pri-opt input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0; height: 0;
+  }
+
+  .pri-opt label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 6px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .15s;
+    background: var(--off);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+    user-select: none;
+  }
+
+  .pri-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: background .15s;
+  }
+
+  .pri-desc {
+    font-size: 9.5px;
+    font-weight: 400;
+    color: var(--muted);
+    line-height: 1.3;
+    text-align: center;
+  }
+
+  .pri-opt input:checked + label {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--white);
+    box-shadow: 0 3px 10px rgba(13,51,73,.22);
+  }
+
+  .pri-opt input:checked + label .pri-dot { background: rgba(255,255,255,.8) !important; }
+  .pri-opt input:checked + label .pri-desc { color: rgba(255,255,255,.55); }
+  .pri-opt label:hover { border-color: var(--navy-mid); background: var(--white); }
+
+  /* ── Consent checkbox ──────────────────────────────────────── */
+  .consent-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px 16px;
+    background: var(--off);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color .15s;
+    margin-top: 22px;
+  }
+
+  .consent-row:hover { border-color: var(--navy-mid); }
+
+  .consent-row input[type="checkbox"] {
+    width: 17px; height: 17px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    accent-color: var(--navy);
+    cursor: pointer;
+  }
+
+  .consent-text {
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  .consent-text a {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .consent-text a:hover { text-decoration: underline; }
+
+  /* ── Submit button ─────────────────────────────────────────── */
+  .btn-submit {
+    width: 100%;
+    padding: 16px 24px;
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font-head);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: all .2s;
+    position: relative;
+    overflow: hidden;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-submit::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--blue);
+    transition: width .2s;
+  }
+
+  .btn-submit:hover:not(:disabled) {
+    background: var(--navy-mid);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(13,51,73,.28);
+  }
+
+  .btn-submit:hover:not(:disabled)::before { width: 7px; }
+  .btn-submit:active:not(:disabled) { transform: translateY(0); }
+  .btn-submit:disabled { opacity: .55; cursor: not-allowed; transform: none !important; }
+
+  .btn-arrow { font-size: 17px; transition: transform .2s; }
+  .btn-submit:hover:not(:disabled) .btn-arrow { transform: translateX(4px); }
+
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255,255,255,.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    display: none;
+    flex-shrink: 0;
+  }
+
+  .submitting .spinner { display: block; }
+  .submitting .btn-text,
+  .submitting .btn-arrow { display: none; }
+
+  /* ── Error banner ──────────────────────────────────────────── */
+  .error-banner {
+    display: none;
+    background: var(--error-lt);
+    border: 1.5px solid #f1948a;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 13px;
+    color: var(--error);
+    margin-bottom: 20px;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .error-banner svg { flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Footer note ───────────────────────────────────────────── */
+  .form-footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .form-footer svg { flex-shrink: 0; margin-top: 1px; }
+
+  /* ── Success screen ────────────────────────────────────────── */
+  .success-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 50px 40px 52px;
+  }
+
+  .success-icon {
+    width: 76px; height: 76px;
+    background: var(--success-lt);
+    border: 2px solid #82e0aa;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+    animation: popIn .4s cubic-bezier(.175,.885,.32,1.275) both;
+  }
+
+  .success-title {
+    font-family: var(--font-head);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+  }
+
+  .success-sub {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 380px;
+    margin-bottom: 28px;
+  }
+
+  .ticket-ref-box {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 20px 40px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ticket-ref-box::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--blue);
+  }
+
+  .ticket-ref-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+  }
+
+  .ticket-ref-id {
+    font-family: var(--font-head);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .success-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 380px;
+    margin-bottom: 28px;
+  }
+
+  .success-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    background: var(--off);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 12.5px;
+  }
+
+  .meta-key { color: var(--muted); font-weight: 500; }
+  .meta-val { color: var(--text); font-weight: 600; }
+
+  .success-email-note {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--blue-lt);
+    border: 1px solid #aed6f1;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-size: 12.5px;
+    color: #1a6b9e;
+    margin-bottom: 28px;
+    max-width: 380px;
+    text-align: left;
+    line-height: 1.5;
+  }
+
+  .success-email-note svg { flex-shrink: 0; }
+
+  .btn-new {
+    padding: 12px 28px;
+    background: transparent;
+    border: 1.5px solid var(--navy);
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all .15s;
+  }
+
+  .btn-new:hover { background: var(--navy); color: white; }
+
+  /* ── Page footer ───────────────────────────────────────────── */
+  .page-footer {
+    margin-top: 32px;
+    font-size: 11.5px;
+    color: rgba(255,255,255,.28);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    line-height: 1.7;
+    animation: fadeUp .5s ease .25s both;
+  }
+
+  .page-footer a { color: rgba(255,255,255,.4); text-decoration: none; }
+  .page-footer a:hover { color: rgba(255,255,255,.6); }
+
+  /* ── Animations ────────────────────────────────────────────── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(.5); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .field, .section-label, .pri-group, .consent-row {
+    animation: fadeUp .4s ease both;
+  }
+  .field:nth-child(1) { animation-delay:.08s }
+  .field:nth-child(2) { animation-delay:.13s }
+  .field:nth-child(3) { animation-delay:.18s }
+  .field:nth-child(4) { animation-delay:.23s }
+  .field:nth-child(5) { animation-delay:.28s }
+  .field:nth-child(6) { animation-delay:.33s }
+  .field:nth-child(7) { animation-delay:.38s }
+
+  /* ── Responsive ────────────────────────────────────────────── */
+  @media (max-width: 580px) {
+    body { padding: 28px 14px 56px; }
+    .card-header, .card-body, .success-screen { padding-left: 22px; padding-right: 22px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .pri-group { grid-template-columns: repeat(2,1fr); }
+    .header-title { font-size: 23px; }
+    .top-bar { margin-bottom: 28px; }
+    .secure-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Top bar ──────────────────────────────────────────────────────────── -->
+<div class="top-bar">
+  <div class="wa-brand">
+    <div class="wa-mark">
+      <div class="wa-mark-text">WA.</div>
+    </div>
+    <div>
+      <div class="wa-name">Work Anywhere</div>
+      <div class="wa-tagline">Your flexible office solution</div>
+    </div>
+  </div>
+  <div class="secure-badge">
+    <span class="secure-dot"></span>
+    Secure form
+  </div>
+</div>
+
+<!-- ── Main card ────────────────────────────────────────────────────────── -->
+<div class="card" id="mainCard">
+
+  <!-- Header -->
+  <div class="card-header">
+    <div class="header-inner">
+      <div class="header-tag">Client Support</div>
+      <div class="header-title">How can we help you today?</div>
+      <div class="header-sub">Submit your request below and our team will respond promptly. Every ticket is tracked and followed through to resolution.</div>
+      <div class="sla-chips">
+        <div class="sla-chip"><b>Critical</b>&nbsp;— within 4 hrs</div>
+        <div class="sla-chip"><b>High</b>&nbsp;— within 8 hrs</div>
+        <div class="sla-chip"><b>Medium</b>&nbsp;— within 24 hrs</div>
+        <div class="sla-chip"><b>Low</b>&nbsp;— within 48 hrs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Form ─────────────────────────────────────────────────────────── -->
+  <div class="card-body" id="formBody">
+
+    <div class="error-banner" id="errorBanner">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span id="errorMsg">Something went wrong — please try again or email us directly.</span>
+    </div>
+
+    <!-- Section: About you -->
+    <div class="section-label">About you</div>
+
+    <div class="grid-2" style="margin-bottom:14px">
+      <div class="field">
+        <label>First name <span class="req">*</span></label>
+        <input type="text" id="firstName" placeholder="Jane" autocomplete="given-name">
+        <span class="field-err" id="firstName-err">Please enter your first name</span>
+      </div>
+      <div class="field">
+        <label>Last name <span class="req">*</span></label>
+        <input type="text" id="lastName" placeholder="Smith" autocomplete="family-name">
+        <span class="field-err" id="lastName-err">Please enter your last name</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:14px">
+      <div class="field">
+        <label>Email address <span class="req">*</span></label>
+        <input type="email" id="email" placeholder="jane@yourcompany.com" autocomplete="email">
+        <span class="field-err" id="email-err">Please enter a valid email address</span>
+      </div>
+      <div class="field">
+        <label>Phone number <span class="opt-tag">(optional)</span></label>
+        <input type="tel" id="phone" placeholder="+27 (0)11 000 0000" autocomplete="tel">
+      </div>
+    </div>
+
+    <div class="field" style="margin-bottom:14px">
+      <label>Work Anywhere location <span class="req">*</span></label>
+      <select id="location">
+        <option value="">— Select your location —</option>
+        <option value="Knightsbridge - Johannesburg">Knightsbridge — Johannesburg</option>
+        <option value="DEC - Johannesburg">DEC — Johannesburg</option>
+        <option value="Icon - Cape Town">Icon — Cape Town</option>
+        <option value="DEC - Cape Town">DEC — Cape Town</option>
+      </select>
+      <span class="field-err" id="location-err">Please select your Work Anywhere location</span>
+    </div>
+
+    <!-- Section: Your request -->
+    <div class="section-label">Your request</div>
+
+    <div class="field" style="margin-bottom:14px">
+      <label>Subject <span class="req">*</span></label>
+      <input type="text" id="subject" placeholder="Brief summary of your issue or request" maxlength="120" oninput="updateCharCount(this,'subjectCount',120)">
+      <span class="char-count" id="subjectCount">120 characters remaining</span>
+      <span class="field-err" id="subject-err">Please enter a subject line</span>
+    </div>
+
+    <div class="field" style="margin-bottom:14px">
+      <label>Full description <span class="req">*</span></label>
+      <textarea id="description" placeholder="Please describe your issue or request in as much detail as possible — include what happened, when it started, and how it's affecting you." maxlength="2000" oninput="updateCharCount(this,'descCount',2000);autoCategory()"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+        <span class="field-hint">The more detail you share, the faster we can help.</span>
+        <span class="char-count" id="descCount">2000 characters remaining</span>
+      </div>
+      <span class="field-err" id="desc-err">Please describe your issue (at least 10 characters)</span>
+    </div>
+
+    <div class="field" style="margin-bottom:18px">
+      <label>Category</label>
+      <select id="category">
+        <option value="IT Support">IT Support</option>
+        <option value="Facilities">Facilities &amp; Space</option>
+        <option value="HR">HR &amp; People</option>
+        <option value="Finance">Billing &amp; Finance</option>
+        <option value="Operations">Operations</option>
+        <option value="Legal">Legal &amp; Compliance</option>
+        <option value="Other">Other</option>
+      </select>
+      <span class="field-hint" id="categoryHint"></span>
+    </div>
+
+    <!-- Priority -->
+    <div class="field" style="margin-bottom:0">
+      <label>Priority <span class="req">*</span></label>
+      <div class="pri-group">
+        <div class="pri-opt">
+          <input type="radio" name="priority" id="pri-low" value="Low">
+          <label for="pri-low">
+            <span class="pri-dot" style="background:#95a5a6"></span>
+            Low
+            <span class="pri-desc">Minor issue, no urgency</span>
+          </label>
+        </div>
+        <div class="pri-opt">
+          <input type="radio" name="priority" id="pri-med" value="Medium" checked>
+          <label for="pri-med">
+            <span class="pri-dot" style="background:#f1c40f"></span>
+            Medium
+            <span class="pri-desc">Affecting work, not urgent</span>
+          </label>
+        </div>
+        <div class="pri-opt">
+          <input type="radio" name="priority" id="pri-high" value="High">
+          <label for="pri-high">
+            <span class="pri-dot" style="background:#e67e22"></span>
+            High
+            <span class="pri-desc">Significant impact on work</span>
+          </label>
+        </div>
+        <div class="pri-opt">
+          <input type="radio" name="priority" id="pri-crit" value="Critical">
+          <label for="pri-crit">
+            <span class="pri-dot" style="background:#e74c3c"></span>
+            Critical
+            <span class="pri-desc">Operations completely halted</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Consent -->
+    <label class="consent-row">
+      <input type="checkbox" id="consent">
+      <div class="consent-text">
+        I agree that Work Anywhere may use the information I've provided to process this support request and contact me regarding this ticket.
+        View our <a href="https://workanywhere.co.za/privacy" target="_blank">Privacy Policy</a>.
+      </div>
+    </label>
+    <span class="field-err" id="consent-err" style="margin-top:4px">Please accept the terms to continue</span>
+
+    <!-- Submit -->
+    <button class="btn-submit" id="submitBtn" type="button" onclick="submitTicket()">
+      <div class="spinner"></div>
+      <span class="btn-text">Submit Support Request</span>
+      <span class="btn-arrow">→</span>
+    </button>
+
+    <div class="form-footer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Your information is securely submitted to the Work Anywhere support team and is never shared with third parties. You will receive a confirmation email immediately after submission.
+    </div>
+
+  </div><!-- end card-body -->
+
+  <!-- ── Success screen ──────────────────────────────────────────────── -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1e8449" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+
+    <div class="success-title">Request Received</div>
+    <div class="success-sub">Thank you. Your support request has been logged and assigned to our team. We'll be in touch shortly.</div>
+
+    <div class="ticket-ref-box">
+      <div class="ticket-ref-label">Your ticket reference</div>
+      <div class="ticket-ref-id" id="ticketRefDisplay">TKT-000</div>
+    </div>
+
+    <div class="success-meta" id="successMeta"></div>
+
+    <div class="success-email-note">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+      A confirmation email has been sent to <strong id="confirmEmail">your address</strong> with your ticket details.
+    </div>
+
+    <button class="btn-new" onclick="resetForm()">Submit another request</button>
+  </div>
+
+</div><!-- end card -->
+
+<!-- Page footer -->
+<div class="page-footer">
+  © 2026 Work Anywhere (Pty) Ltd &nbsp;·&nbsp;
+  <a href="mailto:jason@workanywhere.co.za">jason@workanywhere.co.za</a> &nbsp;·&nbsp;
+  <a href="https://workanywhere.co.za/privacy" target="_blank">Privacy Policy</a> &nbsp;·&nbsp;
+  <a href="https://workanywhere.co.za" target="_blank">workanywhere.co.za</a>
+</div>
+
+<script>
+  // ─────────────────────────────────────────────────────────────────────────
+  // CONFIGURATION — paste your Power Automate webhook URL below
+  // ─────────────────────────────────────────────────────────────────────────
+  const WEBHOOK_URL = "YOUR_POWER_AUTOMATE_WEBHOOK_URL_HERE";
+  // ─────────────────────────────────────────────────────────────────────────
+
+  // ── Character counter ────────────────────────────────────────────────────
+  function updateCharCount(el, countId, max) {
+    const rem = max - el.value.length;
+    const el2 = document.getElementById(countId);
+    el2.textContent = rem + " characters remaining";
+    el2.classList.toggle("near", rem < max * 0.1);
+  }
+
+  // ── Auto-detect category ─────────────────────────────────────────────────
+  const catHints = {
+    "IT Support":  "Our IT team handles connectivity, devices, software and system access.",
+    "Facilities":  "Space, desks, offices, building maintenance and access.",
+    "HR":          "People matters, leave, wellbeing and team queries.",
+    "Finance":     "Invoicing, billing, payments and account queries.",
+    "Operations":  "Day-to-day operational processes and workflows.",
+    "Legal":       "Contracts, compliance and regulatory matters.",
+    "Other":       "For anything that doesn't fit the above categories.",
+  };
+
+  document.getElementById("category").addEventListener("change", function() {
+    document.getElementById("categoryHint").textContent = catHints[this.value] || "";
+  });
+
+  function autoCategory() {
+    const txt  = document.getElementById("description").value.toLowerCase();
+    const cats = {
+      "IT Support":  ["wifi","wi-fi","vpn","laptop","computer","screen","monitor","printer","software","app","login","password","email","teams","sharepoint","network","internet","access","drive","install","update","slow","crash","error","bug","tech","device","phone","tablet","connection","system"],
+      "Facilities":  ["office","desk","room","parking","cleaning","air con","aircon","heating","cooling","security","reception","meeting room","boardroom","kitchen","bathroom","maintenance","repair","light","door","key","card","building","space","floor"],
+      "HR":          ["leave","sick","payslip","salary","contract","employee","benefit","wellness","ergonomic","chair","onboard","policy","performance","disciplinary","grievance","people","holiday"],
+      "Finance":     ["invoice","payment","expense","reimburse","budget","account","tax","vat","purchase","order","supplier","billing","cost","money","rand","price","quote"],
+      "Legal":       ["contract","legal","gdpr","popi","compliance","nda","agreement","dispute","regulation","privacy"],
+      "Operations":  ["process","operations","workflow","procedure","report","project","deadline","delivery"]
+    };
+    let best = "", bestScore = 0;
+    for (const [cat, kws] of Object.entries(cats)) {
+      const s = kws.filter(k => txt.includes(k)).length;
+      if (s > bestScore) { bestScore = s; best = cat; }
+    }
+    if (bestScore > 0) {
+      document.getElementById("category").value = best;
+      document.getElementById("categoryHint").textContent = catHints[best] || "";
+    }
+  }
+
+  // ── Validation ────────────────────────────────────────────────────────────
+  function showErr(id, msg) {
+    const el  = document.getElementById(id);
+    const err = document.getElementById(id + "-err");
+    if (el)  el.classList.add("err");
+    if (err) { err.textContent = msg || err.textContent; err.style.display = "block"; }
+  }
+
+  function clearErr(id) {
+    const el  = document.getElementById(id);
+    const err = document.getElementById(id + "-err");
+    if (el)  el.classList.remove("err");
+    if (err) err.style.display = "none";
+  }
+
+  ["firstName","lastName","email","subject","description"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", () => clearErr(id));
+  });
+
+  document.getElementById("location").addEventListener("change", () => clearErr("location"));
+
+  function validate() {
+    let ok = true;
+    const checks = [
+      { id:"firstName",   test: v => v.trim().length >= 1,   msg:"Please enter your first name" },
+      { id:"lastName",    test: v => v.trim().length >= 1,   msg:"Please enter your last name" },
+      { id:"email",       test: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()), msg:"Please enter a valid email address" },
+      { id:"location",    test: v => v !== "",               msg:"Please select your Work Anywhere location" },
+      { id:"subject",     test: v => v.trim().length >= 4,   msg:"Please enter a subject (at least 4 characters)" },
+      { id:"description", test: v => v.trim().length >= 10,  msg:"Please describe your issue (at least 10 characters)" },
+    ];
+    checks.forEach(({ id, test, msg }) => {
+      if (!test(document.getElementById(id).value)) { showErr(id, msg); ok = false; }
+      else clearErr(id);
+    });
+    if (!document.getElementById("consent").checked) {
+      document.getElementById("consent-err").style.display = "block"; ok = false;
+    } else {
+      document.getElementById("consent-err").style.display = "none";
+    }
+    return ok;
+  }
+
+  // ── Generate ticket ID ────────────────────────────────────────────────────
+  function genId() {
+    const ts = Date.now().toString();
+    return "WA-" + ts.slice(-6);
+  }
+
+  // ── SLA hours ─────────────────────────────────────────────────────────────
+  function slaHours(p) { return ({Critical:4,High:8,Medium:24,Low:48})[p]||48; }
+
+  // ── Submit ────────────────────────────────────────────────────────────────
+  async function submitTicket() {
+    if (!validate()) {
+      // Scroll to first error
+      const firstErr = document.querySelector(".err");
+      if (firstErr) firstErr.scrollIntoView({ behavior:"smooth", block:"center" });
+      return;
+    }
+
+    const btn = document.getElementById("submitBtn");
+    btn.disabled = true;
+    btn.classList.add("submitting");
+    document.getElementById("errorBanner").style.display = "none";
+
+    const firstName   = document.getElementById("firstName").value.trim();
+    const lastName    = document.getElementById("lastName").value.trim();
+    const fullName    = firstName + " " + lastName;
+    const email       = document.getElementById("email").value.trim();
+    const phone       = document.getElementById("phone").value.trim();
+    const location    = document.getElementById("location").value;
+    const subject     = document.getElementById("subject").value.trim();
+    const description = document.getElementById("description").value.trim();
+    const category    = document.getElementById("category").value;
+    const priority    = document.querySelector('input[name="priority"]:checked').value;
+    const ticketId    = genId();
+    const now         = new Date().toISOString();
+
+    const teamMap = {
+      "IT Support":"IT Team","Facilities":"Facilities Team","HR":"HR Team",
+      "Finance":"Finance Team","Operations":"Operations Team","Legal":"Legal Team","Other":"General Support"
+    };
+
+    const payload = {
+      ticketId,
+      submitterName:  fullName,
+      submitterEmail: email,
+      phone,
+      location,
+      subject,
+      description,
+      category,
+      priority,
+      assignedTeam:   teamMap[category] || "General Support",
+      slaHours:       slaHours(priority),
+      status:         "Open",
+      slaStatus:      "On Track",
+      submittedAt:    now,
+      source:         "Client Portal",
+    };
+
+    // ── Check webhook is configured ───────────────────────────────────────
+    if (!WEBHOOK_URL || WEBHOOK_URL === "YOUR_POWER_AUTOMATE_WEBHOOK_URL_HERE") {
+      // Demo mode — show success without actually submitting
+      showSuccess(ticketId, fullName, email, category, priority, teamMap[category]);
+      return;
+    }
+
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) throw new Error("HTTP " + res.status);
+
+      showSuccess(ticketId, fullName, email, category, priority, teamMap[category]);
+
+    } catch (err) {
+      btn.disabled = false;
+      btn.classList.remove("submitting");
+      const banner = document.getElementById("errorBanner");
+      document.getElementById("errorMsg").textContent =
+        "We couldn't submit your request right now. Please email us directly at jason@workanywhere.co.za quoting your details.";
+      banner.style.display = "flex";
+    }
+  }
+
+  function showSuccess(ticketId, name, email, category, priority, team) {
+    document.getElementById("ticketRefDisplay").textContent = ticketId;
+    document.getElementById("confirmEmail").textContent = email;
+
+    const slaMap = { Critical:"4 hours", High:"8 hours", Medium:"24 hours", Low:"48 hours" };
+
+    document.getElementById("successMeta").innerHTML = [
+      ["Category",    category],
+      ["Priority",    priority],
+      ["Assigned to", team],
+      ["Response SLA",slaMap[priority] || "48 hours"],
+    ].map(([k,v]) => `
+      <div class="success-meta-row">
+        <span class="meta-key">${k}</span>
+        <span class="meta-val">${v}</span>
+      </div>`).join("");
+
+    document.getElementById("formBody").style.display = "none";
+    const ss = document.getElementById("successScreen");
+    ss.style.display = "flex";
+    ss.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+
+  // ── Reset ─────────────────────────────────────────────────────────────────
+  function resetForm() {
+    ["firstName","lastName","email","phone","subject","description"]
+      .forEach(id => { const el = document.getElementById(id); if(el) el.value = ""; });
+    document.getElementById("location").value  = "";
+    document.getElementById("category").value  = "IT Support";
+    document.getElementById("categoryHint").textContent = "";
+    document.getElementById("consent").checked = false;
+    document.querySelector('input[name="priority"][value="Medium"]').checked = true;
+    document.getElementById("submitBtn").disabled = false;
+    document.getElementById("submitBtn").classList.remove("submitting");
+    document.getElementById("formBody").style.display  = "";
+    document.getElementById("successScreen").style.display = "none";
+    document.getElementById("errorBanner").style.display   = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+</script>
+</body>
+</html>
